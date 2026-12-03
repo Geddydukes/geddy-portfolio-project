@@ -1,166 +1,377 @@
-.pageWrapper {
-    min-height: 100vh;
-    color: hsl(var(--foreground));
+.page {
+  color: var(--ink);
 }
 
 .section {
-    padding: 5rem 0;
+  padding: var(--space-16) 0;
+  border-bottom: 1px solid var(--rule);
+  scroll-margin-top: 80px;
 }
 
-.sectionTitle {
-    font-size: 2.5rem;
-    font-weight: 700;
-    margin-bottom: 1rem;
-    text-align: center;
-    letter-spacing: -0.02em;
+.storySection {
+  padding: var(--space-12) 0;
+  border-bottom: 1px solid var(--rule);
+  background-color: var(--paper-subtle);
 }
 
-.sectionSubtitle {
-    font-size: 1.15rem;
-    color: hsl(var(--muted-foreground));
-    text-align: center;
-    max-width: 48rem;
-    margin: 0 auto 3rem auto;
-    line-height: 1.6;
+.contactSection {
+  padding: var(--space-16) 0;
+  scroll-margin-top: 80px;
 }
 
-/* Value Propositions Grid */
-.valueGrid {
-    display: grid;
-    gap: 2rem;
-    max-width: 72rem;
-    margin: 0 auto;
+@media (max-width: 767px) {
+  .section,
+  .storySection,
+  .contactSection {
+    padding: var(--space-8) 0;
+  }
+
+  .sectionHeader {
+    margin-bottom: var(--space-4);
+  }
+
+  .writingRow {
+    padding: var(--space-4) var(--space-1);
+  }
+
+  .timelineRow {
+    padding: var(--space-4) 0;
+  }
+}
+
+.kicker {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin: 0 0 var(--space-2);
+}
+
+.sectionHeading {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: clamp(1.75rem, 2.8vw, 2.25rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 0;
+}
+
+.sectionHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-4);
+  margin-bottom: var(--space-8);
+}
+
+.sectionLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  transition: color 0.15s ease;
+}
+
+.sectionLink:hover {
+  color: var(--accent-brand);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Story section */
+.storyGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+}
+
+@media (min-width: 820px) {
+  .storyGrid {
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.5fr);
+    gap: var(--space-12);
+  }
+}
+
+.sectionLabelCol {
+  padding-top: 2px;
+}
+
+.storyBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.storyParagraph {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.72;
+  color: var(--ink-secondary);
+  max-width: 60ch;
+}
+
+/* Shared 1px hairline ledger grid (Linear / Ramp discipline) */
+.workGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  border-top: 1px solid var(--rule);
+  border-left: 1px solid var(--rule);
+}
+
+@media (min-width: 820px) {
+  .workGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Writing rows */
+.writingList {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--rule);
+}
+
+.writingRow {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-2);
+  padding: var(--space-6) var(--space-2);
+  border-bottom: 1px solid var(--rule);
+  transition: background-color 0.15s ease;
+  align-items: start;
 }
 
 @media (min-width: 768px) {
-    .valueGrid {
-        grid-template-columns: repeat(3, 1fr);
-    }
+  .writingRow {
+    grid-template-columns: 9.5rem 1fr 1.5rem;
+    gap: var(--space-6);
+    padding: var(--space-6) var(--space-3);
+  }
 }
 
-/* Featured Projects Grid */
-.featuredProjectsGrid {
-    display: grid;
-    gap: 2rem;
-    max-width: 72rem;
-    margin: 0 auto;
+.writingRow:hover {
+  background-color: var(--paper-subtle);
+}
+
+.writingDate {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  padding-top: 3px;
+}
+
+.writingTime {
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+}
+
+.writingMain {
+  min-width: 0;
+}
+
+.writingTitle {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  margin: 0 0 var(--space-2);
+  line-height: 1.26;
+  transition: color 0.15s ease;
+}
+
+.writingRow:hover .writingTitle {
+  color: var(--accent-brand);
+}
+
+.writingExcerpt {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.62;
+  color: var(--ink-secondary);
+  max-width: 64ch;
+}
+
+.writingArrow {
+  display: none;
+  color: var(--ink-muted);
+  padding-top: 4px;
+  transition: transform 0.15s ease, color 0.15s ease;
 }
 
 @media (min-width: 768px) {
-    .featuredProjectsGrid {
-        grid-template-columns: repeat(2, 1fr);
-    }
+  .writingArrow {
+    display: inline-flex;
+  }
 }
 
-/* Experience */
-.experienceWrapper {
-    max-width: 56rem;
-    margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
+.writingRow:hover .writingArrow {
+  color: var(--accent-brand);
+  transform: translateX(3px);
 }
 
-/* Skills Grid */
-.skillsGrid {
-    display: grid;
-    gap: 2rem;
-    max-width: 72rem;
-    margin: 0 auto;
+/* Career timeline — 3-column balanced scannable grid */
+.timeline {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.timelineRow {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-2);
+  padding: var(--space-6) 0;
+  border-bottom: 1px solid var(--rule);
+  align-items: start;
+}
+
+@media (min-width: 820px) {
+  .timelineRow {
+    grid-template-columns: 10.75rem minmax(0, 1fr) auto;
+    gap: var(--space-8);
+  }
+}
+
+.timelineRange {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  padding-top: 3px;
+}
+
+.timelineContent {
+  min-width: 0;
+}
+
+.timelineRoleLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-3);
+  margin-bottom: 6px;
+}
+
+.timelineRole {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--ink);
+  margin: 0;
+}
+
+.timelineCompany {
+  font-family: var(--font-serif), Georgia, serif;
+  font-style: italic;
+  font-size: 1.02rem;
+  color: var(--ink-secondary);
+}
+
+.timelineSummary {
+  margin: 0;
+  font-size: 0.91rem;
+  line-height: 1.62;
+  color: var(--ink-secondary);
+  max-width: 58ch;
+}
+
+.timelineImpactCol {
+  padding-top: 2px;
+}
+
+@media (min-width: 820px) {
+  .timelineImpactCol {
+    text-align: right;
+  }
+}
+
+.timelineImpact {
+  display: inline-block;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.74rem;
+  color: var(--ink-secondary);
+  background-color: var(--paper-subtle);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-badge);
+  padding: var(--space-1) var(--space-2);
+  white-space: nowrap;
+}
+
+/* Un-boxed Contact row directly on warm paper */
+.contactRow {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+  align-items: end;
 }
 
 @media (min-width: 768px) {
-    .skillsGrid {
-        grid-template-columns: repeat(3, 1fr);
-    }
+  .contactRow {
+    grid-template-columns: minmax(0, 1.35fr) auto;
+    gap: var(--space-12);
+  }
 }
 
-/* Contact Section */
-.contactWrapper {
-    text-align: center;
-    max-width: 48rem;
-    margin: 0 auto;
+.contactHeading {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: clamp(2rem, 3.4vw, 2.75rem);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  margin: 0;
 }
 
 .contactBody {
-    font-size: 1.15rem;
-    line-height: 1.8;
-    color: hsl(var(--muted-foreground));
-    margin-bottom: 1.5rem;
-    white-space: pre-line;
+  margin: var(--space-3) 0 0;
+  font-size: 0.98rem;
+  line-height: 1.68;
+  color: var(--ink-secondary);
+  max-width: 52ch;
 }
 
-.locationText {
-    font-size: 1rem;
-    color: hsl(var(--muted-foreground));
-    margin-bottom: 2rem;
-    font-weight: 500;
+.contactActions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
 }
 
-.ctaButtons {
-    display: flex;
-    gap: 1rem;
-    justify-content: center;
-    flex-wrap: wrap;
-    margin-bottom: 2rem;
+@media (min-width: 768px) {
+  .contactActions {
+    align-items: flex-end;
+  }
 }
 
-.primaryButton {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
-    color: #fff;
-    padding: 0.875rem 1.75rem;
-    border-radius: 0.5rem;
-    font-weight: 600;
-    font-size: 1rem;
-    transition: all 0.2s ease;
-    box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
+.contactPrimary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0 var(--space-6);
+  border-radius: var(--radius-btn);
+  background-color: var(--ink);
+  color: var(--paper);
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: background-color 0.15s ease, transform 0.15s ease;
 }
 
-.primaryButton:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(99, 102, 241, 0.45);
+.contactPrimary:hover {
+  background-color: var(--ink-hover);
+  transform: translateY(-1px);
 }
 
-.secondaryButton {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    background-color: transparent;
-    color: hsl(var(--foreground));
-    border: 1px solid hsl(var(--border));
-    padding: 0.875rem 1.75rem;
-    border-radius: 0.5rem;
-    font-weight: 600;
-    font-size: 1rem;
-    transition: all 0.2s ease;
-}
-
-.secondaryButton:hover {
-    background-color: hsl(var(--accent));
-    border-color: rgba(255, 255, 255, 0.2);
-}
-
-.contactInfo {
-    margin-bottom: 2rem;
-    color: hsl(var(--muted-foreground));
-    font-size: 1rem;
-}
-
-.socialLinks {
-    display: flex;
-    justify-content: center;
-    gap: 2rem;
-}
-
-.socialLink {
-    color: hsl(var(--muted-foreground));
-    transition: all 0.2s ease;
-}
-
-.socialLink:hover {
-    color: #6366f1;
-    transform: translateY(-2px);
+.contactMeta {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.76rem;
+  color: var(--ink-muted);
 }

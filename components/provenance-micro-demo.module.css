@@ -1,0 +1,146 @@
+.frame {
+  width: 100%;
+  height: 100%;
+  background-color: var(--paper-subtle);
+  padding: var(--space-3) var(--space-4);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.topLabel {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+}
+
+.tabs {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 2px 10px;
+  border-radius: var(--radius-badge);
+  border: 1px solid var(--border-control);
+  background-color: var(--paper);
+  color: var(--ink-secondary);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.76rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.tab:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.tabActive {
+  border-color: var(--accent-brand);
+  background-color: var(--accent-brand);
+  color: var(--paper);
+}
+
+.tabActive:hover {
+  border-color: var(--accent-brand);
+  color: var(--paper);
+}
+
+.tabKey {
+  opacity: 0.88;
+}
+
+.tabVal {
+  font-weight: 500;
+}
+
+.traceGrid {
+  background-color: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-badge);
+  padding: 6px var(--space-3);
+  display: flex;
+  flex-direction: column;
+}
+
+.traceRow {
+  display: grid;
+  grid-template-columns: 4.1rem minmax(0, 1fr);
+  gap: var(--space-2);
+  align-items: baseline;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.8rem;
+}
+
+.traceRow:last-child {
+  border-bottom: none;
+}
+
+.rowKey {
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+}
+
+.rowHighlight {
+  color: var(--accent-brand);
+  font-weight: 500;
+  background-color: var(--accent-brand-soft);
+  padding: 1px 6px;
+  border-radius: 3px;
+  justify-self: start;
+  white-space: nowrap;
+}
+
+.rowCode {
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.pass {
+  color: var(--accent-brand);
+  font-weight: 600;
+}
+
+.rowMuted {
+  color: var(--ink-secondary);
+}
+
+@media (max-width: 767px) {
+  .frame {
+    padding: var(--space-3);
+  }
+
+  .tab {
+    min-height: 36px;
+    font-size: 0.75rem;
+  }
+
+  .traceRow {
+    font-size: 0.76rem;
+    grid-template-columns: 3.7rem minmax(0, 1fr);
+  }
+
+  .rowHighlight,
+  .rowCode {
+    white-space: normal;
+  }
+}

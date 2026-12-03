@@ -1,64 +1,82 @@
-"use client"
-
-import { motion } from "framer-motion"
+import Link from "next/link"
+import { ArrowUpRight, Mail } from "lucide-react"
 import { me } from "@/content/portfolio"
-import { Linkedin, Mail } from "lucide-react"
 import styles from "./hero.module.css"
 
 export default function Hero() {
   return (
-    <div id="home" className={styles.heroWrapper}>
+    <section id="home" className={styles.hero}>
       <div className="container">
-        <motion.h1
-          className={styles.heroTitle}
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-        >
-          {me.name}
-        </motion.h1>
-        <motion.p
-          className={styles.heroSubtitle}
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-        >
-          {me.tagline}
-        </motion.p>
-        <motion.p
-          className={styles.socialProof}
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.3, ease: "easeOut" }}
-        >
-          <a href={me.socialProofLink} className={styles.socialProofBadge}>
-            ✨ {me.socialProof}
-          </a>
-        </motion.p>
-        <motion.div
-          className={styles.ctaButtons}
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.4, ease: "easeOut" }}
-        >
-          <a
-            href={me.links.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.primaryButton}
-          >
-            <Linkedin className="h-5 w-5" />
-            LinkedIn
-          </a>
-          <a
-            href={`mailto:${me.email}`}
-            className={styles.secondaryButton}
-          >
-            <Mail className="h-5 w-5" />
-            Get in touch
-          </a>
-        </motion.div>
+        <div className={styles.grid}>
+          <div className={styles.primary}>
+            <p className={styles.eyebrow}>
+              <span className={styles.eyebrowName}>{me.name}</span>
+              <span aria-hidden="true"> · </span>
+              <span>{me.roleLine}</span>
+            </p>
+            <h1 className={styles.title}>
+              {me.headlineLead}{" "}
+              <span className={styles.titleAccent}>{me.headlineAccent}</span>
+            </h1>
+            <p className={styles.intro}>{me.intro}</p>
+
+            <div className={styles.actions}>
+              <a href={`mailto:${me.email}`} className={styles.primaryBtn}>
+                <Mail size={15} strokeWidth={1.8} />
+                Email me
+              </a>
+              <Link href="/blog" className={styles.secondaryBtn}>
+                Read my writing
+              </Link>
+              <div className={styles.inlineLinks}>
+                <a
+                  href={me.links.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.textLink}
+                  aria-label="Geddy Dukes on GitHub"
+                >
+                  GitHub <ArrowUpRight size={13} />
+                </a>
+                <a
+                  href={me.links.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.textLink}
+                  aria-label="Geddy Dukes on LinkedIn"
+                >
+                  LinkedIn <ArrowUpRight size={13} />
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <aside className={styles.marginNote} aria-label="Working principle and current focus">
+            <div className={styles.noteHeader}>
+              <span className={styles.noteDot} aria-hidden="true" />
+              <span className={styles.noteLabel}>Working principle</span>
+            </div>
+            <blockquote className={styles.quote}>
+              &ldquo;{me.principleQuote}&rdquo;
+            </blockquote>
+            <Link href={me.principleHref} className={styles.quoteLink}>
+              {me.principleSource} →
+            </Link>
+
+            <div className={styles.divider} />
+
+            <p className={styles.nowHeading}>Right now</p>
+            <dl className={styles.nowList}>
+              {me.now.map((item) => (
+                <div key={item.label} className={styles.nowRow}>
+                  <dt className={styles.nowKey}>{item.label}</dt>
+                  <dd className={styles.nowVal}>{item.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </aside>
+        </div>
       </div>
-    </div>
+    </section>
   )
 }

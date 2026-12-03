@@ -29,6 +29,7 @@ export default async function WhatsNew() {
                                     year: "numeric",
                                     month: "short",
                                     day: "numeric",
+                                    timeZone: "UTC",
                                 })}
                             </span>
                         )}

@@ -1,130 +1,153 @@
+import Link from "next/link"
+import { ArrowRight, ArrowUpRight, Mail } from "lucide-react"
 import Hero from "@/components/hero"
-import FeaturedProjectCard from "@/components/featured-project-card"
-import ValueProposition from "@/components/value-proposition"
-import ExperienceItem from "@/components/experience-item"
-import SkillSection from "@/components/skill-section"
+import WorkCard from "@/components/work-card"
 import AnalyticsTracker from "@/components/analytics-tracker"
-import { projects, experience, skills, me, valuePropositions, contactInfo } from "@/content/portfolio"
-import { Github, Linkedin, Mail } from "lucide-react"
-
+import { contactInfo, experience, me, projects, story } from "@/content/portfolio"
+import { blogPosts } from "@/content/blog"
 import styles from "./page.module.css"
 
 export default function Home() {
+  const featuredWork = projects.filter((project) => project.featured)
+
   return (
-    <div className={styles.pageWrapper}>
+    <div className={styles.page}>
       <AnalyticsTracker page="home" />
       <Hero />
 
-      {/* What I Bring Section */}
-      <section id="value" className={styles.section}>
+      {/* How I Got Here */}
+      <section className={styles.storySection}>
         <div className="container">
-          <h2 className={styles.sectionTitle}>What I Bring to Your Team</h2>
-          <p className={styles.sectionSubtitle}>
-            Most ML engineers can train models. Few understand how to deploy them where errors cost money or violate regulations.
-          </p>
-          <div className={styles.valueGrid}>
-            {valuePropositions.map((prop, index) => (
-              <ValueProposition key={index} {...prop} index={index} />
+          <div className={styles.storyGrid}>
+            <div className={styles.sectionLabelCol}>
+              <p className={styles.kicker}>Background</p>
+              <h2 className={styles.sectionHeading}>{story.heading}</h2>
+            </div>
+            <div className={styles.storyBody}>
+              {story.paragraphs.map((paragraph, index) => (
+                <p key={index} className={styles.storyParagraph}>
+                  {paragraph}
+                </p>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Selected Work — 2x2 shared hairline ledger grid */}
+      <section id="work" className={styles.section}>
+        <div className="container">
+          <div className={styles.sectionHeader}>
+            <div>
+              <p className={styles.kicker}>Selected work</p>
+              <h2 className={styles.sectionHeading}>Things I&apos;ve built</h2>
+            </div>
+            <Link href="/creative" className={styles.sectionLink}>
+              Creative builds <ArrowRight size={14} />
+            </Link>
+          </div>
+
+          <div className={styles.workGrid}>
+            {featuredWork.map((project, index) => (
+              <WorkCard key={project.slug} project={project} index={index} />
             ))}
           </div>
         </div>
       </section>
 
-      {/* Featured Projects Section */}
-      <section id="projects" className={styles.section}>
+      {/* Selected Writing */}
+      <section id="writing" className={styles.section}>
         <div className="container">
-          <h2 className={styles.sectionTitle}>Featured Projects</h2>
-          <div className={styles.featuredProjectsGrid}>
-            {projects.filter((project) => project.featured).map((project, index) => (
-              <FeaturedProjectCard key={index} {...project} />
+          <div className={styles.sectionHeader}>
+            <div>
+              <p className={styles.kicker}>Writing</p>
+              <h2 className={styles.sectionHeading}>Selected writing</h2>
+            </div>
+            <Link href="/blog" className={styles.sectionLink}>
+              All writing <ArrowRight size={14} />
+            </Link>
+          </div>
+
+          <div className={styles.writingList}>
+            {blogPosts.map((post) => (
+              <Link
+                key={post.slug}
+                href={`/blog/${post.slug}`}
+                className={styles.writingRow}
+                aria-label={post.title}
+              >
+                <div className={styles.writingDate}>
+                  <span>{post.tags[0] ?? "Essay"}</span>
+                  <span className={styles.writingTime}>{post.readingTime}</span>
+                </div>
+                <div className={styles.writingMain}>
+                  <h3 className={styles.writingTitle}>{post.title}</h3>
+                  <p className={styles.writingExcerpt}>{post.excerpt}</p>
+                </div>
+                <span className={styles.writingArrow} aria-hidden="true">
+                  <ArrowRight size={16} />
+                </span>
+              </Link>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Experience Section */}
-      <section id="experience" className={styles.section}>
+      {/* Career Path — 3-column scannable timeline */}
+      <section id="path" className={styles.section}>
         <div className="container">
-          <h2 className={styles.sectionTitle}>Professional Experience</h2>
-          <div className={styles.experienceWrapper}>
+          <div className={styles.sectionHeader}>
+            <div>
+              <p className={styles.kicker}>Experience</p>
+              <h2 className={styles.sectionHeading}>Where I&apos;ve worked</h2>
+            </div>
+            <a
+              href={me.links.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.sectionLink}
+              aria-label="Full work history for Geddy Dukes on LinkedIn"
+            >
+              Full history on LinkedIn <ArrowUpRight size={14} />
+            </a>
+          </div>
+
+          <ol className={styles.timeline}>
             {experience.map((item, index) => (
-              <ExperienceItem key={index} {...item} />
+              <li key={`${item.company}-${index}`} className={styles.timelineRow}>
+                <div className={styles.timelineRange}>{item.range}</div>
+                <div className={styles.timelineContent}>
+                  <div className={styles.timelineRoleLine}>
+                    <h3 className={styles.timelineRole}>{item.role}</h3>
+                    <span className={styles.timelineCompany}>{item.company}</span>
+                  </div>
+                  <p className={styles.timelineSummary}>{item.summary}</p>
+                </div>
+                <div className={styles.timelineImpactCol}>
+                  <span className={styles.timelineImpact}>{item.impactTag}</span>
+                </div>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
-      {/* Skills Section */}
-      <section id="skills" className={styles.section}>
+      {/* Un-boxed Contact section breathing directly on paper */}
+      <section id="contact" className={styles.contactSection}>
         <div className="container">
-          <h2 className={styles.sectionTitle}>Core Skills</h2>
-          <div className={styles.skillsGrid}>
-            <SkillSection title="Engineering" skills={skills.engineering} />
-            <SkillSection title="AI Systems" skills={skills.aiSystems} />
-            <SkillSection title="Delivery & Leadership" skills={skills.delivery} />
-          </div>
-        </div>
-      </section>
-
-      {/* Contact Section */}
-      <section id="contact" className={styles.section}>
-        <div className="container">
-          <div className={styles.contactWrapper}>
-            <h2 className={styles.sectionTitle}>{contactInfo.heading}</h2>
-            <p className={styles.contactBody}>{contactInfo.body}</p>
-            <p className={styles.locationText}>{contactInfo.location}</p>
-
-            <div className={styles.ctaButtons}>
-              <a
-                href={me.links.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.primaryButton}
-              >
-                <Linkedin className="h-5 w-5" />
-                LinkedIn
-              </a>
-              <a
-                href={`mailto:${me.email}`}
-                className={styles.secondaryButton}
-              >
-                <Mail className="h-5 w-5" />
-                Get in touch
-              </a>
+          <div className={styles.contactRow}>
+            <div className={styles.contactText}>
+              <p className={styles.kicker}>Contact</p>
+              <h2 className={styles.contactHeading}>{contactInfo.heading}</h2>
+              <p className={styles.contactBody}>{contactInfo.body}</p>
             </div>
-
-            <div className={styles.contactInfo}>
-              <p>{me.email} · {me.phone}</p>
+            <div className={styles.contactActions}>
+              <a href={`mailto:${me.email}`} className={styles.contactPrimary}>
+                <Mail size={15} />
+                {me.email}
+              </a>
+              <span className={styles.contactMeta}>{contactInfo.location}</span>
             </div>
-
-            <div className={styles.socialLinks}>
-              <a
-                href={`mailto:${me.email}`}
-                className={styles.socialLink}
-                aria-label="Email"
-              >
-                <Mail className="h-8 w-8" />
-              </a>
-              <a
-                href={me.links.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.socialLink}
-                aria-label="LinkedIn"
-              >
-                <Linkedin className="h-8 w-8" />
-              </a>
-              <a
-                href={me.links.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.socialLink}
-                aria-label="GitHub"
-              >
-                <Github className="h-8 w-8" />
-              </a>
-            </div>
-
           </div>
         </div>
       </section>

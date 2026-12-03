@@ -1,23 +1,48 @@
+import Link from "next/link"
+import { me } from "@/content/portfolio"
 import styles from "./footer.module.css"
 
 export default function Footer() {
   return (
     <footer className={styles.footer}>
       <div className="container">
-        <div className={styles.container}>
-          <p>&copy; {new Date().getFullYear()} Geddy Dukes. All rights reserved.</p>
-          <p className={styles.links}>
-            <a href="mailto:geddydukes@gmail.com" className={styles.link}>
-              geddydukes@gmail.com
+        <div className={styles.inner}>
+          <div className={styles.left}>
+            <span className={styles.name}>{me.name}</span>
+            <span className={styles.sep} aria-hidden="true">·</span>
+            <span className={styles.meta}>SF Bay Area</span>
+          </div>
+          <div className={styles.links}>
+            <a href={`mailto:${me.email}`} className={styles.link}>
+              {me.email}
             </a>
-            {" | "}
-            <a href="tel:707-799-1271" className={styles.link}>
-              707-799-1271
+            <a
+              href={me.links.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.link}
+              aria-label="Geddy Dukes GitHub profile"
+            >
+              GitHub
             </a>
-          </p>
+            <a
+              href={me.links.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.link}
+              aria-label="Geddy Dukes LinkedIn profile"
+            >
+              LinkedIn
+            </a>
+            <Link href="/blog" className={styles.link}>
+              Writing
+            </Link>
+            <Link href="/creative" className={styles.link}>
+              Creative
+            </Link>
+          </div>
         </div>
       </div>
     </footer>
   )
 }
-
