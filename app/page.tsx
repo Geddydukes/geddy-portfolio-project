@@ -2,6 +2,8 @@ import Link from "next/link"
 import { ArrowRight, ArrowUpRight, Mail } from "lucide-react"
 import Hero from "@/components/hero"
 import WorkCard from "@/components/work-card"
+import WritingStack from "@/components/writing-stack"
+import ExperienceRolodex from "@/components/experience-rolodex"
 import AnalyticsTracker from "@/components/analytics-tracker"
 import { contactInfo, experience, me, projects, story } from "@/content/portfolio"
 import { blogPosts } from "@/content/blog"
@@ -55,7 +57,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Selected Writing */}
+      {/* Selected Writing — tactile stacked papers you sift through on scroll */}
       <section id="writing" className={styles.section}>
         <div className="container">
           <div className={styles.sectionHeader}>
@@ -68,32 +70,11 @@ export default function Home() {
             </Link>
           </div>
 
-          <div className={styles.writingList}>
-            {blogPosts.map((post) => (
-              <Link
-                key={post.slug}
-                href={`/blog/${post.slug}`}
-                className={styles.writingRow}
-                aria-label={post.title}
-              >
-                <div className={styles.writingDate}>
-                  <span>{post.tags[0] ?? "Essay"}</span>
-                  <span className={styles.writingTime}>{post.readingTime}</span>
-                </div>
-                <div className={styles.writingMain}>
-                  <h3 className={styles.writingTitle}>{post.title}</h3>
-                  <p className={styles.writingExcerpt}>{post.excerpt}</p>
-                </div>
-                <span className={styles.writingArrow} aria-hidden="true">
-                  <ArrowRight size={16} />
-                </span>
-              </Link>
-            ))}
-          </div>
+          <WritingStack posts={blogPosts} />
         </div>
       </section>
 
-      {/* Career Path — 3-column scannable timeline */}
+      {/* Career Path — interactive flipping Rolodex with full-list toggle */}
       <section id="path" className={styles.section}>
         <div className="container">
           <div className={styles.sectionHeader}>
@@ -112,23 +93,7 @@ export default function Home() {
             </a>
           </div>
 
-          <ol className={styles.timeline}>
-            {experience.map((item, index) => (
-              <li key={`${item.company}-${index}`} className={styles.timelineRow}>
-                <div className={styles.timelineRange}>{item.range}</div>
-                <div className={styles.timelineContent}>
-                  <div className={styles.timelineRoleLine}>
-                    <h3 className={styles.timelineRole}>{item.role}</h3>
-                    <span className={styles.timelineCompany}>{item.company}</span>
-                  </div>
-                  <p className={styles.timelineSummary}>{item.summary}</p>
-                </div>
-                <div className={styles.timelineImpactCol}>
-                  <span className={styles.timelineImpact}>{item.impactTag}</span>
-                </div>
-              </li>
-            ))}
-          </ol>
+          <ExperienceRolodex items={experience} />
         </div>
       </section>
 
