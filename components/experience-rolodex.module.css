@@ -1,20 +1,6 @@
 .wrapper {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
-}
-
-/* Scroll-driven sticky Rolodex runway */
-.scrollTrack {
-  position: relative;
-  min-height: calc(500px + var(--rolodex-steps, 5) * 260px);
-}
-
-.stickyPin {
-  position: sticky;
-  top: 84px;
-  display: flex;
-  flex-direction: column;
   gap: var(--space-3);
 }
 
@@ -105,6 +91,7 @@
   transform-origin: 50% 100%;
   backface-visibility: hidden;
   will-change: transform, opacity;
+  contain: layout style;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -466,14 +453,6 @@
 }
 
 @media (max-width: 767px) {
-  .scrollTrack {
-    min-height: calc(540px + var(--rolodex-steps, 5) * 180px);
-  }
-
-  .stickyPin {
-    top: 72px;
-  }
-
   .indexTab {
     min-height: 44px;
     padding: 0 var(--space-3);
@@ -508,14 +487,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .scrollTrack {
-    min-height: auto;
-  }
-
-  .stickyPin {
-    position: static;
-  }
-
   .deckStage {
     padding-top: 0;
     perspective: none;

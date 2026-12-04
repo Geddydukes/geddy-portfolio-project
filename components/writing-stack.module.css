@@ -1,11 +1,4 @@
-.scrollTrack {
-  position: relative;
-  min-height: calc(560px + var(--paper-steps, 1) * 440px);
-}
-
-.stickyPin {
-  position: sticky;
-  top: 86px;
+.wrapper {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
@@ -163,16 +156,19 @@
     rgba(200, 192, 178, 0.14) 31px,
     rgba(200, 192, 178, 0.14) 32px
   );
-  border: 1px solid var(--rule-strong);
+  border: 1px solid var(--border-control);
   border-radius: 2px;
   padding: var(--space-6) var(--space-8) var(--space-6) var(--space-8);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   transform-origin: 42% 52%;
-  will-change: transform, box-shadow;
+  will-change: transform, opacity;
+  contain: layout style;
+  box-shadow:
+    0 22px 42px -24px rgba(20, 20, 19, 0.28),
+    0 3px 8px -3px rgba(20, 20, 19, 0.08);
   overflow: hidden;
-  transition: border-color 0.18s ease;
 }
 
 /* SSR / pre-hydration initial fanned paper stack */
@@ -421,14 +417,6 @@
 }
 
 @media (max-width: 767px) {
-  .scrollTrack {
-    min-height: calc(540px + var(--paper-steps, 1) * 300px);
-  }
-
-  .stickyPin {
-    top: 72px;
-  }
-
   .tab,
   .stepBtn,
   .readLink {
@@ -490,14 +478,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .scrollTrack {
-    min-height: auto;
-  }
-
-  .stickyPin {
-    position: static;
-  }
-
   .folderBase {
     display: none;
   }
